@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bot Wuduk Pintar</title>
+<style>
+body {
+    font-family: Arial;
+    background: #ece5dd;
+}
+
+.chatbox {
+    width: 300px;
+    margin: 50px auto;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.messages {
+    height: 300px;
+    overflow-y: auto;
+}
+
+.user {
+    text-align: right;
+    color: blue;
+}
+
+.bot {
+    text-align: left;
+    color: green;
+}
+
+input {
+    width: 70%;
+}
+
+button {
+    width: 25%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chatbox">
+    <h3>🤖 Bot Wuduk Pintar</h3>
+    <div class="messages" id="chat"></div>
+    
+    <input id="input" placeholder="Tanya soalan...">
+    <button onclick="hantar()">Hantar</button>
+</div>
+
+<script>
+function hantar() {
+    let input = document.getElementById("input").value.toLowerCase();
+    let chat = document.getElementById("chat");
+
+    chat.innerHTML += "<div class='user'>Anda: " + input + "</div>";
+
+    let reply = "";
+
+    if (input.includes("apa") && input.includes("wuduk")) {
+        reply = "Wuduk ialah cara bersuci sebelum solat.";
+    }
+    else if (input.includes("rukun")) {
+        reply = "Rukun wuduk ada 6 perkara.";
+    }
+    else if (input.includes("6") || input.includes("enam")) {
+        reply = "1. Niat 2. Basuh muka 3. Basuh tangan 4. Sapu kepala 5. Basuh kaki 6. Tertib";
+    }
+    else if (input.includes("muka")) {
+        reply = "Basuh muka sebanyak 3 kali.";
+    }
+    else if (input.includes("tangan")) {
+        reply = "Basuh tangan hingga siku.";
+    }
+    else if (input.includes("kaki")) {
+        reply = "Basuh kaki hingga buku lali.";
+    }
+    else {
+        reply = "Maaf, saya tidak faham 😊";
+    }
+
+    chat.innerHTML += "<div class='bot'>Bot: " + reply + "</div>";
+
+    document.getElementById("input").value = "";
+}
+</script>
+
+</body>
+</html>
